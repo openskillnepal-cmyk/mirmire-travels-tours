@@ -14,6 +14,14 @@
   --color-white: #FFFFFF;
   --color-charcoal: #263746;
   --color-muted: #64727B;
+  --color-red: #C8102E;
+
+  /* --- Red-led brand palette (active on experiment/red-glass) --- */
+  --color-brand: #B91C1C;
+  --color-brand-deep: #7F1D1D;
+  --color-cream: #FAF7F2;
+  --color-slate: #1F2937;
+  --color-gray: #6B7280;
 
   /* --- Font families (fed by next/font variables) --- */
   --font-display: var(--font-display-family), ui-serif, Georgia, serif;
@@ -37,8 +45,8 @@
   }
 
   body {
-    background-color: var(--color-ivory);
-    color: var(--color-charcoal);
+    background-color: var(--color-cream);
+    color: var(--color-slate);
     font-family: var(--font-sans);
     font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
@@ -52,7 +60,7 @@
 
   /* Global accessible focus ring — visible, brand-colored, never removed */
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -83,5 +91,56 @@
   }
   @media (min-width: 1024px) {
     .container-page { padding-inline: 2rem; }
+  }
+}
+
+
+/* ============================================================
+   EXPERIMENT BRANCH ONLY — red/glass visual exploration
+   Branch: experiment/red-glass
+   Not merged to main until approved. Removed or promoted per review.
+   ============================================================ */
+
+@layer components {
+  /* Hero background: layered gradient standing in for a real photo.
+     Replaced with an actual image (next/image) once Mirmire supplies
+     authentic photography. No stock/placeholder photography used here. */
+  .hero-bg {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--color-cream);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(181, 139, 80, 0.15), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(185, 28, 28, 0.25), transparent 50%),
+      linear-gradient(135deg, #FAF7F2 0%, #F3EBDF 60%, #EAD4C7 100%);
+  }
+
+  .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        rgba(20, 43, 58, 0.02) 0px,
+        rgba(20, 43, 58, 0.02) 1px,
+        transparent 1px,
+        transparent 12px
+      );
+    pointer-events: none;
+  }
+
+  /* Glass header: semi-transparent ivory with strong backdrop blur
+     and a subtle inner highlight for depth. Respects reduced motion
+     via the global media query in globals.css. */
+  .glass-header {
+    background-color: rgba(250, 247, 242, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid rgba(185, 28, 28, 0.15);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.7) inset,
+      0 8px 24px -12px rgba(185, 28, 28, 0.15);
   }
 }

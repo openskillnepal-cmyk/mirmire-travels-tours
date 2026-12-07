@@ -22,7 +22,7 @@ export function Footer({ locale = "en", className }: FooterProps) {
 
   return (
     <footer
-      className={cn("mt-16 border-t border-black/10 bg-navy text-ivory", className)}
+      className={cn("mt-16 border-t border-black/10 bg-brand-deep text-cream", className)}
     >
       <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
@@ -33,7 +33,7 @@ export function Footer({ locale = "en", className }: FooterProps) {
           </div>
           <p
             className={cn(
-              "mt-3 text-sm text-ivory/70",
+              "mt-3 text-sm text-cream/80",
               locale === "ne" && "font-nepali"
             )}
           >
@@ -41,7 +41,7 @@ export function Footer({ locale = "en", className }: FooterProps) {
               ? "पूर्वी नेपालको यातायात र पर्यटन साझेदार।"
               : "Transportation and tourism partner for Eastern Nepal."}
           </p>
-          <p className="mt-4 text-xs text-ivory/50">
+          <p className="mt-4 text-xs text-cream/60">
             {locale === "ne"
               ? "प्रोटोटाइप मात्र — बुकिङ सक्रिय छैन।"
               : "Prototype only — no live bookings."}
@@ -50,7 +50,7 @@ export function Footer({ locale = "en", className }: FooterProps) {
 
         {/* Quick links */}
         <div>
-          <h2 className="font-display text-sm uppercase tracking-wider text-gold">
+          <h2 className="font-display text-sm uppercase tracking-wider text-cream">
             {locale === "ne" ? "द्रुत लिङ्कहरू" : "Quick Links"}
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
@@ -59,7 +59,7 @@ export function Footer({ locale = "en", className }: FooterProps) {
                 <a
                   href={item.href}
                   className={cn(
-                    "text-ivory/80 transition-colors hover:text-gold focus-visible:outline-none",
+                    "text-cream/85 transition-colors hover:underline focus-visible:outline-none",
                     locale === "ne" && "font-nepali"
                   )}
                 >
@@ -72,7 +72,7 @@ export function Footer({ locale = "en", className }: FooterProps) {
 
         {/* Services */}
         <div>
-          <h2 className="font-display text-sm uppercase tracking-wider text-gold">
+          <h2 className="font-display text-sm uppercase tracking-wider text-cream">
             {locale === "ne" ? "सेवाहरू" : "Services"}
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
@@ -81,7 +81,7 @@ export function Footer({ locale = "en", className }: FooterProps) {
                 <a
                   href={item.href}
                   className={cn(
-                    "text-ivory/80 transition-colors hover:text-gold focus-visible:outline-none",
+                    "text-cream/85 transition-colors hover:underline focus-visible:outline-none",
                     locale === "ne" && "font-nepali"
                   )}
                 >
@@ -94,12 +94,12 @@ export function Footer({ locale = "en", className }: FooterProps) {
 
         {/* Contact placeholder */}
         <div>
-          <h2 className="font-display text-sm uppercase tracking-wider text-gold">
+          <h2 className="font-display text-sm uppercase tracking-wider text-cream">
             {locale === "ne" ? "सम्पर्क" : "Contact"}
           </h2>
           <ul
             className={cn(
-              "mt-4 space-y-2 text-sm text-ivory/80",
+              "mt-4 space-y-2 text-sm text-cream/85",
               locale === "ne" && "font-nepali"
             )}
           >
@@ -110,8 +110,8 @@ export function Footer({ locale = "en", className }: FooterProps) {
         </div>
       </div>
 
-      <div className="border-t border-ivory/10">
-        <div className="container-page flex flex-col gap-2 py-4 text-xs text-ivory/60 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-cream/20">
+        <div className="container-page flex flex-col gap-2 py-4 text-xs text-cream/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {COPYRIGHT_YEAR} Mirmire Travels and Tours. All rights reserved.</p>
           <p>{locale === "ne" ? "प्रोटोटाइप — सार्वजनिक प्रयोगको लागि होइन।" : "Prototype — not for public use."}</p>
         </div>

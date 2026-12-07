@@ -25,7 +25,7 @@ export function Header({
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 w-full border-b border-black/10 bg-ivory/90 backdrop-blur-md",
+          "sticky top-0 z-40 w-full glass-header",
           className
         )}
       >
@@ -33,7 +33,7 @@ export function Header({
           {/* Brand */}
           <a
             href="/"
-            className="flex items-center gap-2 font-display text-lg text-navy focus-visible:outline-none"
+            className="flex items-center gap-2 font-display text-lg text-brand focus-visible:outline-none"
           >
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-gold" />
             <span className="tracking-wide">Mirmire</span>
@@ -49,7 +49,7 @@ export function Header({
                 key={item.key}
                 href={item.href}
                 className={cn(
-                  "rounded-sm px-3 py-2 text-sm font-medium text-charcoal transition-colors hover:text-gold focus-visible:outline-none",
+                  "rounded-sm px-3 py-2 text-sm font-medium text-slate transition-colors hover:text-brand focus-visible:outline-none",
                   locale === "ne" && "font-nepali"
                 )}
               >
@@ -78,7 +78,7 @@ export function Header({
               aria-label="Open menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-navy hover:bg-black/5 focus-visible:outline-none lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-brand hover:bg-black/5 focus-visible:outline-none lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
