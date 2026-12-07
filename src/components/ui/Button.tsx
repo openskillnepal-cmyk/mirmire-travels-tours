@@ -6,7 +6,7 @@ import {
 } from "react";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "accent";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const baseClasses =
@@ -14,11 +14,13 @@ const baseClasses =
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-gold text-navy border border-transparent hover:bg-navy hover:text-ivory",
+    "bg-brand text-white border border-transparent hover:bg-brand-deep",
   secondary:
-    "border border-navy bg-transparent text-navy hover:bg-navy hover:text-ivory",
+    "border border-slate bg-transparent text-slate hover:bg-brand hover:border-brand hover:text-white",
   ghost:
-    "bg-transparent text-navy underline underline-offset-4 decoration-gold hover:text-gold",
+    "bg-transparent text-slate underline underline-offset-4 decoration-brand hover:text-brand",
+  accent:
+    "bg-red text-white border border-transparent hover:bg-navy hover:text-ivory",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
