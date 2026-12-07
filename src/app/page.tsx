@@ -28,20 +28,20 @@ export default function ShowcasePage() {
           <p className="text-sm uppercase tracking-widest text-gold">
             Design Foundation Checkpoint · M1
           </p>
-          <h1 className="mt-4 font-display text-4xl text-brand sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 font-display text-4xl text-white sm:text-5xl lg:text-6xl">
             Mirmire Travels and Tours
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-slate/80">
+          <p className="mt-6 max-w-2xl text-lg text-cream/95">
             This temporary page verifies the design tokens, typography, and
             shared components built in M1. It will be replaced in M2 with the
             real locale-aware home page.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="md">Primary action</Button>
-            <Button size="md" variant="secondary">
+            <Button size="md" className="bg-white text-brand hover:bg-cream hover:text-brand-deep">Primary action</Button>
+            <Button size="md" variant="secondary" className="border-cream/80 text-cream hover:bg-white hover:text-brand hover:border-white">
               Secondary action
             </Button>
-            <Button size="md" variant="ghost">
+            <Button size="md" variant="ghost" className="text-cream decoration-gold hover:text-gold">
               Ghost action
             </Button>
           </div>
