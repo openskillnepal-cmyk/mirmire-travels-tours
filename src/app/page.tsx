@@ -1,69 +1,220 @@
-import Image from "next/image";
+// TEMPORARY SHOWCASE PAGE — will be replaced in M2 with the real
+// locale-aware home page. Kept here to visually verify M1 design tokens
+// and shared components before content work begins.
 
-export default function Home() {
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
+
+const palette = [
+  { name: "Navy", hex: "#142B3A", bg: "bg-navy", fg: "text-ivory" },
+  { name: "Gold", hex: "#B58B50", bg: "bg-gold", fg: "text-navy" },
+  { name: "Ivory", hex: "#F5F3EE", bg: "bg-ivory", fg: "text-charcoal" },
+  { name: "White", hex: "#FFFFFF", bg: "bg-white", fg: "text-charcoal" },
+  { name: "Charcoal", hex: "#263746", bg: "bg-charcoal", fg: "text-ivory" },
+  { name: "Muted", hex: "#64727B", bg: "bg-muted", fg: "text-white" },
+];
+
+export default function ShowcasePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Header />
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="container-page py-16 sm:py-24">
+          <p className="text-sm uppercase tracking-widest text-gold">
+            Design Foundation Checkpoint · M1
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <h1 className="mt-4 font-display text-4xl text-navy sm:text-5xl lg:text-6xl">
+            Mirmire Travels and Tours
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-charcoal/80">
+            This temporary page verifies the design tokens, typography, and
+            shared components built in M1. It will be replaced in M2 with the
+            real locale-aware home page.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button size="md">Primary action</Button>
+            <Button size="md" variant="secondary">
+              Secondary action
+            </Button>
+            <Button size="md" variant="ghost">
+              Ghost action
+            </Button>
+          </div>
+        </section>
+
+        {/* Palette */}
+        <section className="border-t border-black/10 bg-white">
+          <div className="container-page py-16">
+            <h2 className="font-display text-2xl text-navy">Brand palette</h2>
+            <p className="mt-2 text-sm text-muted">
+              Locked tokens from globals.css @theme
+            </p>
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              {palette.map((c) => (
+                <div
+                  key={c.name}
+                  className={
+                    "flex aspect-square flex-col justify-between rounded-lg border border-black/10 p-4 " +
+                    c.bg +
+                    " " +
+                    c.fg
+                  }
+                >
+                  <span className="text-xs font-medium uppercase tracking-wide">
+                    {c.name}
+                  </span>
+                  <span className="text-xs font-mono opacity-80">{c.hex}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Typography */}
+        <section className="border-t border-black/10 bg-ivory">
+          <div className="container-page py-16">
+            <h2 className="font-display text-2xl text-navy">Typography</h2>
+            <div className="mt-8 grid gap-8 lg:grid-cols-3">
+              <div>
+                <p className="text-xs uppercase tracking-widest text-muted">
+                  Display · DM Serif Display
+                </p>
+                <p className="mt-3 font-display text-3xl text-navy">
+                  Discover Eastern Nepal
+                </p>
+                <p className="mt-2 text-sm text-muted">
+                  Reserved for headings only, not body text.
+                </p>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-widest text-muted">
+                  Sans · Inter
+                </p>
+                <p className="mt-3 text-base text-charcoal">
+                  The quick brown fox jumps over the lazy dog. 0123456789
+                </p>
+                <p className="mt-2 text-sm text-muted">
+                  Body, buttons, forms — the working typeface.
+                </p>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-widest text-muted">
+                  Nepali · Noto Sans Devanagari
+                </p>
+                <p className="mt-3 font-nepali text-base text-charcoal">
+                  मिरमिरे ट्राभल्स एन्ड टुर्स — पूर्वी नेपालको यातायात र
+                  पर्यटन साझेदार।
+                </p>
+                <p className="mt-2 text-sm text-muted">
+                  Devanagari rendering check.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Buttons */}
+        <section className="border-t border-black/10 bg-white">
+          <div className="container-page py-16">
+            <h2 className="font-display text-2xl text-navy">Buttons</h2>
+            <p className="mt-2 text-sm text-muted">
+              3 variants × 3 sizes
+            </p>
+            <div className="mt-8 overflow-x-auto">
+              <table className="min-w-full text-sm">
+                <thead>
+                  <tr className="text-left text-xs uppercase tracking-widest text-muted">
+                    <th className="pb-3 pr-6">Variant</th>
+                    <th className="pb-3 px-3">sm</th>
+                    <th className="pb-3 px-3">md</th>
+                    <th className="pb-3 px-3">lg</th>
+                  </tr>
+                </thead>
+                <tbody className="align-middle">
+                  {(["primary", "secondary", "ghost"] as const).map((variant) => (
+                    <tr key={variant}>
+                      <td className="py-3 pr-6 font-medium text-charcoal">
+                        {variant}
+                      </td>
+                      {(["sm", "md", "lg"] as const).map((size) => (
+                        <td key={size} className="py-3 px-3">
+                          <Button variant={variant} size={size}>
+                            {variant} {size}
+                          </Button>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Cards */}
+        <section className="border-t border-black/10 bg-ivory">
+          <div className="container-page py-16">
+            <h2 className="font-display text-2xl text-navy">Cards</h2>
+            <p className="mt-2 text-sm text-muted">
+              4 tone variants
+            </p>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {(["surface", "raised", "inverse", "ghost"] as const).map((tone) => (
+                <Card key={tone} tone={tone} className="p-6">
+                  <p className="text-xs uppercase tracking-widest opacity-70">
+                    tone
+                  </p>
+                  <p className="mt-2 font-display text-xl">{tone}</p>
+                  <p className="mt-3 text-sm opacity-80">
+                    Sample content inside a {tone} card.
+                  </p>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Badges */}
+        <section className="border-t border-black/10 bg-white">
+          <div className="container-page py-16">
+            <h2 className="font-display text-2xl text-navy">Badges</h2>
+            <p className="mt-2 text-sm text-muted">
+              4 variants × 2 sizes
+            </p>
+            <div className="mt-8 space-y-6">
+              {(["sm", "md"] as const).map((size) => (
+                <div key={size} className="flex flex-wrap items-center gap-3">
+                  <span className="w-8 text-xs uppercase tracking-widest text-muted">
+                    {size}
+                  </span>
+                  {(["gold", "navy", "ivory", "muted"] as const).map((variant) => (
+                    <Badge key={variant} variant={variant} size={size}>
+                      {variant}
+                    </Badge>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Disclaimer */}
+        <section className="border-t border-black/10 bg-ivory">
+          <div className="container-page py-12">
+            <p className="text-sm text-muted">
+              <strong className="text-charcoal">Prototype note:</strong>{" "}
+              This page is a temporary design checkpoint. It is not a page from
+              the final 8-page structure and will be replaced during M2.
+              No real business data or live functionality is presented here.
+            </p>
+          </div>
+        </section>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
