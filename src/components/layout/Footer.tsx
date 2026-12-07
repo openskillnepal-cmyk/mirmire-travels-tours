@@ -13,8 +13,11 @@ const serviceLinks = [
   { key: "contact", href: "/contact", label: { en: "Contact", ne: "सम्पर्क" } },
 ];
 
+// Copyright year computed at build time — avoids Next 16 strict-prerender
+// rejection of new Date() inside the component body.
+const COPYRIGHT_YEAR = new Date().getFullYear();
+
 export function Footer({ locale = "en", className }: FooterProps) {
-  const year = new Date().getFullYear();
   const quickLinks = navItems.slice(0, 4);
 
   return (
@@ -109,7 +112,7 @@ export function Footer({ locale = "en", className }: FooterProps) {
 
       <div className="border-t border-ivory/10">
         <div className="container-page flex flex-col gap-2 py-4 text-xs text-ivory/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Mirmire Travels and Tours. All rights reserved.</p>
+          <p>© {COPYRIGHT_YEAR} Mirmire Travels and Tours. All rights reserved.</p>
           <p>{locale === "ne" ? "प्रोटोटाइप — सार्वजनिक प्रयोगको लागि होइन।" : "Prototype — not for public use."}</p>
         </div>
       </div>
